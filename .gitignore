@@ -60,3 +60,5 @@ Thumbs.db
 # Database
 *.db
 *.sqlite
+
+DEPLOYMENT-CREDENTIALS.txt

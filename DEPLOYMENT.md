@@ -1,6 +1,14 @@
 # Deployment preparation
 
-The app requires two web services and PostgreSQL. No cloud deployment has been created yet.
+The app is deployed to Railway with two web services and PostgreSQL.
+
+- App: https://frontend-production-820681c3.up.railway.app
+- Backend: https://backend-production-099db034.up.railway.app
+- Railway project: https://railway.com/project/95ca21e1-eb2f-4b42-b0c1-bcc85a4861f9
+- Source branch: `deploy/production-20261218` in `divyanshsharma31/OptiBench`
+- Login credentials are in the local, untracked `DEPLOYMENT-CREDENTIALS.txt` file.
+
+Verified the frontend login page, admin authentication, and authenticated dashboard endpoint (HTTP 200). The cloud database is newly provisioned; local employee/project records were not migrated.
 
 ## Backend
 
