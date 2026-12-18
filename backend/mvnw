@@ -1,0 +1,205 @@
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#    https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on
+# an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+# ----------------------------------------------------------------------------
+
+# ----------------------------------------------------------------------------
+# Maven Start Up Batch script
+#
+# Required ENV vars:
+# ------------------
+#   JAVA_HOME - location of a JDK home dir
+#
+# Optional ENV vars
+# -----------------
+#   MAVEN_BATCH_ECHO - set to 'on' to enable the echoing of the batch commands
+#   MAVEN_BATCH_PAUSE - set to 'on' to pause the script at the end
+#   MAVEN_OPTS - parameters passed to the Java VM when running Maven
+#     e.g. to debug Maven itself, use
+#       set MAVEN_OPTS=-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=8000
+#   MAVEN_SKIP_RC - flag to disable loading of mavenrc files
+# ----------------------------------------------------------------------------
+
+if [ -z "$MAVEN_SKIP_RC" ] ; then
+
+  if [ -f /usr/local/etc/mavenrc ] ; then
+    . /usr/local/etc/mavenrc
+  fi
+
+  if [ -f /etc/mavenrc ] ; then
+    . /etc/mavenrc
+  fi
+
+  if [ -f "$HOME/.mavenrc" ] ; then
+    . "$HOME/.mavenrc"
+  fi
+
+fi
+
+# OS specific support.  $var _must_ be set to either true or false.
+cygwin=false;
+darwin=false;
+mingw=false
+case "`uname`" in
+  CYGWIN*) cygwin=true ;;
+  MINGW*) mingw=true;;
+  Darwin*) darwin=true
+    # Use /usr/libexec/java_home if available, otherwise fall back to JAVA_HOME
+    if [ -n "$JAVA_HOME" ] ; then
+      # If JAVA_HOME is set, use it
+      :
+    elif [ -x "/usr/libexec/java_home" ] ; then
+      # If /usr/libexec/java_home exists, use it to get JAVA_HOME
+      JAVA_HOME="`/usr/libexec/java_home`"
+    else
+      # If neither exists, try to find java in PATH
+      JAVA_CMD="`which java`"
+      if [ -n "$JAVA_CMD" ] ; then
+        JAVA_HOME="`dirname \"$JAVA_CMD\"`"
+        JAVA_HOME="`dirname \"$JAVA_HOME\"`"
+      fi
+    fi
+    ;;
+esac
+
+if [ -z "$JAVA_HOME" ] ; then
+  if [ -r /etc/gentoo-release ] ; then
+    JAVA_HOME=`java-config --jre-home`
+  fi
+fi
+
+if [ -z "$M2_HOME" ] ; then
+  ## resolve links - $0 may be a link to maven's home
+  PRG="$0"
+
+  # need this for relative symlinks
+  while [ -h "$PRG" ] ; do
+    ls=`ls -ld "$PRG"`
+    link=`expr "$ls" : '.*-> \(.*\)$'`
+    if expr "$link" : '/.*' > /dev/null; then
+      PRG="$link"
+    else
+      PRG="`dirname "$PRG"`/$link"
+    fi
+  done
+
+  saveddir=`pwd`
+
+  M2_HOME=`dirname "$PRG"`/..
+
+  # make it fully qualified
+  M2_HOME=`cd "$M2_HOME" && pwd`
+
+  cd "$saveddir"
+  # echo Using m2 at $M2_HOME
+fi
+
+# For Cygwin, ensure paths are in UNIX format before anything is touched
+if $cygwin ; then
+  [ -n "$M2_HOME" ] &&
+    M2_HOME="`cygpath --unix "$M2_HOME"`"
+  [ -n "$JAVA_HOME" ] &&
+    JAVA_HOME="`cygpath --unix "$JAVA_HOME"`"
+  [ -n "$CLASSPATH" ] &&
+    CLASSPATH="`cygpath --path --unix "$CLASSPATH"`"
+fi
+
+# For Mingw, ensure paths are in UNIX format before anything is touched
+if $mingw ; then
+  [ -n "$M2_HOME" ] &&
+    M2_HOME="`(
+      cd "$M2_HOME"
+      pwd
+    )`"
+  [ -n "$JAVA_HOME" ] &&
+    JAVA_HOME="`(
+      cd "$JAVA_HOME"
+      pwd
+    )`"
+fi
+
+if [ -z "$JAVA_HOME" ]; then
+  javaExecutable="`which javac`"
+  if [ -n "$javaExecutable" ] && ! [ "`expr \"$javaExecutable\" : '\([^ ]*\)'`" = "no" ]; then
+    # readlink(1) is not available as standard on Solaris 10.
+    readLink=`which readlink`
+    if [ ! `expr "$readLink" : '\([^ ]*\)'` = "no" ]; then
+      if $darwin ; then
+        javaHome="`dirname \"$javaExecutable\"`"
+        javaExecutable="`cd \"$javaHome\" && pwd -P`/javac"
+      else
+        javaExecutable="`readlink -f \"$javaExecutable\"`"
+      fi
+      javaHome="`dirname \"$javaExecutable\"`"
+      javaHome="`cd \"$javaHome\" && pwd -P`"
+      JAVA_HOME=$javaHome
+    fi
+  fi
+fi
+
+if [ -z "$JAVA_HOME" ]; then
+  echo "Error: JAVA_HOME is not set." >&2
+  echo "Please set the JAVA_HOME variable in your environment to match the" >&2
+  echo "location of your Java installation." >&2
+  exit 1
+fi
+
+if [ ! -d "$JAVA_HOME" ]; then
+  echo "Error: JAVA_HOME is set to an invalid directory: $JAVA_HOME" >&2
+  echo "Please set the JAVA_HOME variable in your environment to match the" >&2
+  echo "location of your Java installation." >&2
+  exit 1
+fi
+
+if [ ! -x "$JAVA_HOME/bin/java" ]; then
+  echo "Error: JAVA_HOME is set to an invalid directory: $JAVA_HOME" >&2
+  echo "Please set the JAVA_HOME variable in your environment to match the" >&2
+  echo "location of your Java installation." >&2
+  exit 1
+fi
+
+# Increase the maximum file descriptors if we can
+if [ "$cygwin" = "false" ] && [ "$darwin" = "false" ] && [ "$mingw" = "false" ] ; then
+    if [ -f /etc/security/limits.conf ]; then
+        MAX_FD_LIMIT=`ulimit -H -n`
+        if [ $? -eq 0 ] ; then
+            if [ "$MAX_FD" = "maximum" -o "$MAX_FD" = "max" ] ; then
+                MAX_FD="$MAX_FD_LIMIT"
+            fi
+            ulimit -n $MAX_FD > /dev/null 2>&1
+            if [ $? -ne 0 ] ; then
+                echo "Could not set maximum file descriptor limit: $MAX_FD"
+            fi
+        else
+            echo "Could not query system maximum file descriptor limit: $MAX_FD_LIMIT"
+        fi
+    fi
+fi
+
+# For Cygwin, switch paths to Windows format before running java
+if $cygwin ; then
+  [ -n "$M2_HOME" ] &&
+    M2_HOME="`cygpath --path --windows "$M2_HOME"`"
+  [ -n "$JAVA_HOME" ] &&
+    JAVA_HOME="`cygpath --path --windows "$JAVA_HOME"`"
+  [ -n "$CLASSPATH" ] &&
+    CLASSPATH="`cygpath --path --windows "$CLASSPATH"`"
+fi
+
+# Launch Maven
+exec "$MAVEN_HOME/bin/mvn" "$@"
